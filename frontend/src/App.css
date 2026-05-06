@@ -1,0 +1,349 @@
+:root {
+  --primary: #7b2ff7;
+  --primary-gradient: linear-gradient(135deg, #7b2ff7, #9b00ff);
+  --bg-light: #f5f6fa;
+  --bg-dark: #121212;
+  --card-light: #ffffff;
+  --card-dark: #1e1e2f;
+  --text-light: #333;
+  --text-dark: #fff;
+}
+
+/* 🌍 GLOBAL */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #f4f6fb;
+}
+
+/* DARK MODE FULL PAGE */
+body.dark {
+  background: #121212;
+  color: white;
+}
+
+.dark {
+  background: #121212;
+  color: white;
+}
+
+/* 📦 CONTAINER */
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;   /* 🔥 THIS FIXES CLUTTER */
+}
+
+/* 🧾 TITLE */
+.title {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* 🧊 CARDS */
+.card {
+  background: white;
+  padding: 18px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+
+.dark .card {
+  background: var(--card-dark);
+  color: var(--text-dark);
+}
+
+
+
+/* 🔢 TOTAL CARD */
+.total-card {
+  background: linear-gradient(135deg, #4CAF50, #2e7d32);
+  color: white;
+  text-align: center;
+}
+
+/* 🤖 INSIGHT CARD */
+.insight {
+  background: #fff3cd;
+  border-left: 6px solid #ff9800;
+}
+
+.dark .insight {
+  background: #2a2a2a;
+  border-left: 6px solid #ff9800;
+}
+
+/* 🔤 INPUTS */
+.input {
+  background: #f1f1f1;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.dark .input {
+  background: #2a2a2a;
+  color: white;
+}
+/* 🔘 BUTTONS */
+.button {
+  background: var(--primary-gradient);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(123, 47, 247, 0.4);
+}
+
+/* Click */
+.button:active {
+  transform: scale(0.97);
+}
+
+/* Form box */
+.form-box label {
+  font-size: 13px;
+  color: #888;
+}
+
+.dark .form-box label {
+  color: #aaa;
+}
+
+/* ❌ DELETE BUTTON */
+.card button {
+  background: #e53935;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.card button:hover {
+  background: #c62828;
+}
+
+/* 🔝 TOP SECTION */
+.top {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+/* 📊 MIDDLE */
+.middle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.chart-box {
+  width: 100%;
+  max-width: 420px;   /* 🔥 limits size */
+  margin: 0 auto;
+  padding: 20px;
+}
+.form-box {
+  background: var(--card-light);
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.dark .chart-box,
+.dark .form-box {
+  background: var(--card-dark);
+}
+.chart-box canvas {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 300px;   /* 🔥 prevents giant chart */
+}
+
+
+
+/* 📋 LIST */
+.list {
+  margin-top: 20px;
+  
+}
+
+
+.list .card {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+
+.list .card h3 {
+  font-size: 14px;
+  margin: 0;
+}
+
+.list .card p {
+  margin: 0;
+  font-size: 13px;
+  color: #aaa;
+}
+
+.list .card button {
+  background: transparent;
+  color: #ff5252;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.list .card span:nth-child(2) {
+  text-align: center;
+}
+
+.list .card span:nth-child(3) {
+  text-align: right;
+  padding-right: 10px;
+}
+.list .card span:nth-child(4) {
+  text-align: right;
+}
+
+/* 🌐 RESPONSIVE */
+@media (max-width: 768px) {
+  .top,
+  .middle {
+    flex-direction: column;
+  }
+}
+
+/* ✨ SMOOTH BUTTON (Logout / Toggle) */
+button {
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin: 5px 0;
+  border: none;
+}
+
+/* 🌟 EMPTY STATE */
+.list p {
+  text-align: center;
+  color: #888;
+}
+
+/* FULL PAGE CENTER */
+.auth-page {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ece9f7, #f5f6fa);
+}
+
+/* CARD */
+.auth-card {
+  width: 350px;
+  padding: 30px;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+/* TITLE */
+.auth-title {
+  font-size: 26px;
+  font-weight: bold;
+  color: #7b2ff7;
+}
+
+.auth-sub {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+.list .card {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+}
+
+/* TOGGLE */
+.auth-toggle {
+  display: flex;
+  background: #eee;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.auth-toggle button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.auth-toggle .active {
+  background: linear-gradient(135deg, #7b2ff7, #9b00ff);
+  color: white;
+}
+
+/* INPUT */
+.auth-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  margin-bottom: 15px;
+  outline: none;
+}
+
+/* BUTTON */
+.auth-button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #7b2ff7, #9b00ff);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.pagination button {
+  padding: 6px 12px;
+}
